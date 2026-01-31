@@ -1,81 +1,126 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import "./Portfolio.css";
+import profileImg from "../assets/profile.jpg";
 
 function Portfolio() {
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    document.body.className = darkMode ? "dark" : "";
+  }, [darkMode]);
+
   return (
-    <div className="container">
-      {/* Header */}
-      <header className="header">
+    <>
+      {/* NAVBAR */}
+      <nav className="navbar">
+        <div className="nav-container">
+          <div className="logo">VARSHIKA S</div>
+
+          <div className="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+
+            {/* DARK / LIGHT TOGGLE */}
+            <button
+              className="theme-toggle"
+              onClick={() => setDarkMode(!darkMode)}
+              title="Toggle Theme"
+            >
+              {darkMode ? "☀️" : "🌙"}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <header className="hero">
+        {/* PROFILE IMAGE ABOVE NAME */}
+        <div className="hero-profile">
+          <img
+            src={profileImg}
+            alt="Varshika Profile"
+            className="hero-profile-img"
+          />
+        </div>
+
         <h1>VARSHIKA S</h1>
-        <p>Frontend React Developer</p>
-        <span className="tagline">
-          Building responsive, user-friendly web applications
-        </span>
+        <p>React Developer | MERN Stack Learner</p>
       </header>
 
-      {/* About */}
-      <section className="section">
-        <h2>About Me</h2>
-        <p>
-          I am a motivated Frontend Developer with hands-on experience in building
-          React-based web applications. I focus on writing clean, reusable code
-          and creating smooth user experiences.
-        </p>
-        <p>
-          I enjoy learning modern web technologies and solving real-world
-          problems through software development.
-        </p>
-      </section>
+      {/* MAIN */}
+      <main className="main">
+        {/* ABOUT */}
+        <section id="about">
+          <h2>About Me</h2>
+          <p>
+            I am a passionate React developer with a strong interest in building
+            clean, responsive, and user-friendly web applications.
+          </p>
+          <p>
+            Currently learning the MERN stack and improving my skills by working
+            on real-world projects.
+          </p>
+        </section>
 
-      {/* Skills */}
-      <section className="section">
-        <h2>Technical Skills</h2>
-
-        <h4>Frontend</h4>
-        <ul className="skills">
-          <li>React.js</li>
-          <li>JavaScript</li>
-          <li>HTML</li>
-          <li>CSS</li>
-        </ul>
-
-        <h4>Tools</h4>
-        <ul className="skills">
-          <li>Git</li>
-          <li>VS Code</li>
-          
-        </ul>
-      </section>
-
-      {/* Projects */}
-      <section className="section">
-        <h2>Projects</h2>
-
-        <div className="projects">
-          <div className="card">
-            <h3>Portfolio Website</h3>
-            <p>
-              A responsive personal portfolio built using React to showcase my
-              skills, projects, and contact details.
-            </p>
-            <p><b>Tech:</b> React, CSS</p>
+        {/* SKILLS */}
+        <section id="skills">
+          <h2>Skills</h2>
+          <div className="skills">
+            <span>React</span>
+            <span>JavaScript</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Git & GitHub</span>
+            <span>Node.js (Basic)</span>
           </div>
+        </section>
 
-          
-        </div>
-      </section>
+        {/* PROJECTS */}
+        <section id="projects">
+          <h2>Projects</h2>
+          <div className="projects">
+            <div className="card">
+              <strong>Portfolio Website</strong>
+              <p>Personal portfolio built using React.</p>
+            </div>
 
-      {/* Contact */}
-      <section className="section contact">
-        <h2>Contact</h2>
-        <p>Email: varshi0606@gmail.com</p>
-        <p>GitHub: github.com/varshika06</p>
-        <p>LinkedIn: linkedin.com/in/varshika-s</p>
-      </section>
+            <div className="card">
+              <strong>News Application</strong>
+              <p>React-based news app using public API.</p>
+            </div>
+          </div>
+        </section>
 
-      <footer className="footer">
-        © 2026 VARSHIKA
-      </footer>
-    </div>
+        {/* CONTACT */}
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>📧 Email: varshi0606@gmail.com</p>
+          <p>📞 Phone: 9043212919</p>
+          <p>
+            💻 GitHub:{" "}
+            <a
+              href="https://github.com/varshika0606"
+              target="_blank"
+              rel="noreferrer"
+            >
+              github.com/varshika0606
+            </a>
+          </p>
+          <p>
+            🔗 LinkedIn:{" "}
+            <a
+              href="https://www.linkedin.com/in/varshika-s-30b154323/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              linkedin.com/in/varshika-s
+            </a>
+          </p>
+        </section>
+      </main>
+    </>
   );
 }
 
